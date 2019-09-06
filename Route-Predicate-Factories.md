@@ -120,4 +120,24 @@
       ```
         https://github.com/spring-projects/spring-framework/blob/master/spring-web/src/main/java/org/springframework/web/util/pattern/PathPatternParser.java
       ```
-  * 
+  * 이러한 변수에 보다 쉽게 접근하기 위해 Util 을 사용할 수 있음.
+    ```
+     Map<String, String> uriVariables = ServerWebExchangeUtils.getPathPredicateVariables(exchange);
+
+     String segment = uriVariables.get("segment"); 
+    ```
+
+* Query Route Predicate Factory
+  * 두 개의 매개 변수 (필수 param및 선택적)를 사용 -> regexp 
+  * yaml
+    * application.yaml
+      ```
+       spring:
+          cloud:
+            gateway:
+              routes:
+                - id: query_route
+                  uri: https://example.org
+                  predicates:
+                   - Query=baz
+      ```
