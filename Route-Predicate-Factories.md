@@ -141,3 +141,39 @@
                   predicates:
                    - Query=baz
       ```
+
+* RemoteAddr Route Predicate Factory
+  * CIDR 표기법 (IPv4 또는 IPv6) 문자열 등의 목록 (최소 크기 1) 소요 
+    * (192.168.0.1/16( 192.168.0.1IP 주소이고, 16서브넷 마스크이다))
+  * yaml
+    * application.yaml
+      ```
+       spring:
+         cloud:
+          gateway:
+            routes:
+               - id: remoteaddr_route
+                 uri: https://example.org
+                 predicates:
+                 - RemoteAddr=192.168.1.1/24
+      ```
+
+* Weight Route Predicate Factory
+  * 두개의 parameter group 과 가중치를 가짐
+  * 가중치는 parameter group 당 계산 됨
+  * yaml
+    * application.yaml
+      ```
+       spring:
+          cloud:
+            gateway:
+               routes:
+                  - id: weight_high
+                    uri: https://weighthigh.org
+                    predicates:
+                    - Weight=group1, 8
+                  - id: weight_low
+                    uri: https://weightlow.org
+                    predicates:
+                    - Weight=group1, 2
+      ```
