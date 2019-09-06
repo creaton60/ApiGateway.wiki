@@ -83,4 +83,41 @@
        ```
 
 * Host Route Predicate Factory
-  
+  * 호스트 이름 패턴 목록을 하나의 파라미터로 사용함.
+  * Token 으로 . 사용 (Ant 스타일 패턴)
+  * Host 는 패턴과 일치하는 해더와 일치함.
+  * yaml
+    * application.yaml
+      ```
+       spring:
+           cloud:
+             gateway:
+                routes:
+                   - id: host_route
+                     uri: https://example.org
+                     predicates:
+                     - Host=**.somehost.org,**.anotherhost.org
+      ```
+
+* Method Route Predicate Factory
+  * 하나의 매개변수를 사용 , 일치하는 Http 메소드를 사용함.
+  * yaml
+    * application.yaml
+      ```
+        spring:
+           cloud:
+            gateway:
+               routes:
+                 - id: method_route
+                   uri: https://example.org
+                   predicates:
+                     - Method=GET
+      ```
+
+* Path Route Predicate Factory
+  * 스프링 PathMatcher패턴 목록과 Optional flag를 사용 matchOptionalTrailingSeparator 함.
+    * 참조 : 
+      ```
+        https://github.com/spring-projects/spring-framework/blob/master/spring-web/src/main/java/org/springframework/web/util/pattern/PathPatternParser.java
+      ```
+  * 
